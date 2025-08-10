@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <script
+    id="datalayer-checker-script"
+    src="chrome-extension://ffljdddodmkedhkcjhpmdajhjdbkogke/js/datalayer-checker.js"
+  ></script>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title></title>
+    <meta name="description" content="" />
+
+    <meta name="keywords" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <link
+      href="/SHOP/css/responsive/seo_responsive_white/sps_common.css"
+      rel="stylesheet"
+      type="text/css"
+    /> -->
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- <link
+      href="http://sptest928.dw.shopserve.jphttp://sptest928.dw.shopserve.jp/hpgen/HPB/theme/css/default.css"
+      rel="stylesheet"
+      type="text/css"
+    /> -->
+    <link rel="stylesheet" href="/css/default.css" />
+    <link rel="stylesheet" href="/css/custom.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="RSS"
+      href="/hpgen/HPB/rss.xml"
+    />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script type="text/javascript" src="http://sptest928.dw.shopserve.jp/SHOP/js/floating_menu.js"></script>
+
+    <!--[if lt IE 9]>
+      <script src="https://ie7-js.googlecode.com/svn/trunk/lib/IE9.js"></script>
+    <![endif]-->
+  </head>
+  <body>
+    <div id="wrapper" class="spsDrawerClose">
+      <header>
+        <script type="text/javascript">
+          <!--
+          function search_back() {
+            var isMSIE = /*@cc_on!@*/ false;
+            if (isMSIE) {
+              if (document.charset != "utf-8") {
+                document.charset = "utf-8";
+              }
+            }
+          }
+          function openPage(url, form) {
+            var linkerUrl = url;
+            window
+              .open(linkerUrl, form, "width=640,height=580,scrollbars=yes")
+              .focus();
+            return false;
+          }
+          //-->
+        </script>
+        <script type="text/javascript">
+          <!--
+          function goCart() {
+            document.CART.REFERER.value = document.URL;
+            document.CART.TIME.value = new Date().getTime();
+            document.CART.submit();
+          }
+          //-->
+        </script>
+
+        <!-- WISHLIST SCRIPT START -->
+        <form
+          method="POST"
+          action="https://cart2.shopserve.jp/sptest928.dw/wish_member.php"
+          name="WISHLOGIN"
+        ></form>
+        <script>
+          function goWishList() {
+            var reqUrl =
+              "https://cart2.shopserve.jp/sptest928.dw/member-api.php?CMD=checkLogin&tn=" +
+              new Date().getTime();
+            var is_ie = /*@cc_on@if(@_jscript_version<=9)!@end@*/ false;
+            if (is_ie) {
+              alert("お使いのブラウザには対応していません。");
+              return;
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.open("get", reqUrl, true);
+            xhr.withCredentials = true;
+            xhr.onreadystatechange = function () {
+              if (xhr.readyState == xhr.DONE) {
+                var data = JSON.parse(xhr.responseText);
+                if (data.status == "success") {
+                  var linkerParam = "";
+                  window.location =
+                    "http://sptest928.dw.shopserve.jp/SHOP/wishlist.php" +
+                    linkerParam;
+                } else if (data.status == "not_login") {
+                  loginUrl = data.loginUrl;
+                  document.WISHLOGIN.submit();
+                } else if (data.status == "FORCED_LOGOUT") {
+                  window.location =
+                    "http://sptest928.dw.shopserve.jp/SHOP/wish_member.php";
+                }
+              }
+            };
+            xhr.send();
+          }
+        </script>
+        <!-- WISHLIST SCRIPT END -->
+
+        <form
+          method="POST"
+          action="https://cart2.shopserve.jp/sptest928.dw/cart.php"
+          name="CART"
+        >
+          <input type="hidden" name="REFERER" value="" />
+          <input type="hidden" name="TIME" value="" />
+        </form>
+
+        <script type="text/javascript" src="/SHOP/js/drawer_menu.js"></script>
+        <!-- add -->
+         <div class="header-notice">
+          4,320円以上お買い上げでお得な送料になります
+         </div>
+        <!-- /add -->
+        <div id="header-inner">
+          <div id="logo">
+            <h1>金澤屋珈琲<br>オンラインショップ</h1>
+          </div>
+          <!-- add -->
+          <div id="gnav">
+            <nav>
+              <ul>
+                <li>
+                  <a href="http://sptest928.dw.shopserve.jp" title="TOP">TOP</a>
+                </li>
+                <li>
+                  <a href="/hpgen/HPB/shop/shoppinguide.html" title="ご利用案内"
+                    >ご利用案内</a
+                  >
+                </li>
+                <li>
+                  <a
+                    onclick="javascript:openPage('https://cart2.shopserve.jp/sptest928.dw/FORM/contact.cgi','form'); return false;"
+                    href="/_ga/FORM/contact.cgi"
+                    title="お問い合せ"
+                    >お問い合せ</a
+                  >
+                </li>
+                <li>
+                  <a href="/hpgen/HPB/shop/sitemap.html" title="サイトマップ"
+                    >サイトマップ</a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <!-- /add -->
+          <div id="hNav">
+            <nav>
+              <ul id="header-nav">
+                <li id="header-nav-mypage">
+                  <a
+                    class="header-mypage"
+                    onclick="javascript:openPage('https://cart2.shopserve.jp/sptest928.dw/login.cgi','mypage'); return false;"
+                    href="/_ga/login.cgi"
+                    title="マイページへログイン"
+                    >マイページへログイン</a
+                  >
+                </li>
+                <li id="header-nav-cart">
+                  <a
+                    class="header-cart"
+                    onclick="javascript:goCart();return false;"
+                    href="/_ga/cart.php"
+                    title="カートをみる"
+                    >カートをみる</a
+                  >
+                </li>
+                <li id="header-nav-drawer" class="spsDrawerClose">
+                  <span></span>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        <!-- メニューを移動 -->
+        <!-- <div id="gnav">
+          <nav>
+            <ul>
+              <li>
+                <a href="http://sptest928.dw.shopserve.jp" title="TOP">TOP</a>
+              </li>
+              <li>
+                <a href="/hpgen/HPB/shop/shoppinguide.html" title="ご利用案内"
+                  >ご利用案内</a
+                >
+              </li>
+              <li>
+                <a
+                  onclick="javascript:openPage('https://cart2.shopserve.jp/sptest928.dw/FORM/contact.cgi','form'); return false;"
+                  href="/_ga/FORM/contact.cgi"
+                  title="お問い合せ"
+                  >お問い合せ</a
+                >
+              </li>
+              <li>
+                <a href="/hpgen/HPB/shop/sitemap.html" title="サイトマップ"
+                  >サイトマップ</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div> -->
+      </header>
+
+      <div id="contents">
+        <article>
+          <div id="main-column">
+            <!-- index 登録ページ-->
+            <!-- 2 column 登録ページ-->
+            <!-- CENTER-AREA BEGIN -->
+            <!---->
+            <!---->
+
+            <!-- SIDEBAR-OBJECT NEWITEM-SIDE BEGIN -->
+            <section>
+              <div class="newItem">
+                <h2>新着商品</h2>
+                <div class="column-set"></div>
+              </div>
+            </section>
+            <!-- SIDEBAR-OBJECT NEWITEM-SIDE END -->
+
+            <!---->
+            <!---->
+            <!---->
+
+            <!-- SIDEBAR-OBJECT RECITEM-SIDE BEGIN -->
+            <section>
+              <div class="pickup">
+                <h2>おすすめ商品</h2>
+                <div class="column-set"></div>
+              </div>
+            </section>
+            <!-- SIDEBAR-OBJECT RECITEM-SIDE END -->
+
+            <!---->
+            <!---->
+            <!-- CENTER-AREA END -->
+
+            <script type="text/javascript">
+              <!--
+              var ref;
+              ref = document.referrer;
+              ref = ref.replace(/&/gi, "%26");
+              ref = ref.replace(/\?/gi, "%3F");
+              var u = document.URL.replace(/&/gi, "%26")
+                .replace(/</gi, "%3C")
+                .replace(/\'/gi, "%27");
+              document.write(
+                "<img src='https://b.shopserve.jp/TRACKING/tracking.php?"
+              );
+              document.write(
+                "U=" +
+                  u +
+                  "&S=" +
+                  document.domain +
+                  "&W=" +
+                  screen.width +
+                  "&H=" +
+                  screen.height +
+                  "&"
+              );
+              document.write("V=65954&C=&R=" + ref + "' width=1 height=1>");
+              // -->
+            </script>
+            <img
+              src="https://b.shopserve.jp/TRACKING/tracking.php?U=http://sptest928.dw.shopserve.jp/&amp;S=sptest928.dw.shopserve.jp&amp;W=1512&amp;H=982&amp;V=65954&amp;C=&amp;R="
+              width="1"
+              height="1"
+            />
+          </div>
+        </article>
+
+        <div id="sub-column" class="spsDrawerClose">
+          <!-- SIDEBAR-OBJECT WISH-LIST BEGIN -->
+          <section>
+            <div class="link">
+              <h2>お気に入り</h2>
+              <nav>
+                <ul>
+                  <li>
+                    <a
+                      href="javascript:void(0);"
+                      onclick="goWishList();return false;"
+                      >お気に入りリストを見る</a
+                    >
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </section>
+          <!-- SIDEBAR-OBJECT WISH-LIST END -->
+
+          <!-- SIDEBAR-OBJECT SEARCH-ONLY BEGIN -->
+          <section class="leftSearch">
+            <div id="searchbox_wrap">
+              <div id="searchbox">
+                <p>
+                  <img src="http://sptest928.dw.shopserve.jp/hpgen/HPB/theme/img/t_search.jpg" alt="search" />
+                </p>
+                <form
+                  action="http://sptest928.dw.shopserve.jp/SHOP/list.php"
+                  method="get"
+                  name="searchform"
+                >
+                  <input type="text" value="" name="Search" class="searchbox" />
+                  <input
+                    type="image"
+                    name="submit"
+                    class="searchSubmit"
+                    src="http://sptest928.dw.shopserve.jp/hpgen/HPB/theme/img/submitSearch.gif"
+                    alt="検索"
+                    onclick="search_back();this.form.submit();return false;"
+                  />
+                  <input type="hidden" name="FROM_ENCODING" value="U" />
+                </form>
+              </div>
+            </div>
+          </section>
+          <!-- SIDEBAR-OBJECT SEARCH-ONLY END -->
+
+          <!-- SIDEBAR-OBJECT CATEGORY-LIST BEGIN -->
+          <section>
+            <div class="category">
+              <h2>商品カテゴリ</h2>
+
+              <!-- 第1階層のみ表示する -->
+              <!-- /第1階層のみ表示する -->
+            </div>
+          </section>
+          <!-- SIDEBAR-OBJECT CATEGORY-LIST END -->
+
+          <!-- SIDEBAR-OBJECT RSS-LINK BEGIN -->
+          <section>
+            <div id="snav_followUs">
+              <nav>
+                <ul>
+                  <li id="ico_rss">
+                    <a href="/hpgen/HPB/rss.xml" title="RSS"
+                      ><img src="http://sptest928.dw.shopserve.jp/hpgen/HPB/theme/img/rss.gif" alt="RSS"
+                    /></a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </section>
+          <!-- SIDEBAR-OBJECT RSS-LINK END -->
+
+          <!-- SIDEBAR-OBJECT CALENDAR BEGIN -->
+          <section>
+            <style>
+              .ico_cap01 {
+                color: #66ccff !important;
+              }
+              #sub-column div.cal_wrapper table.cal tr td div.Today {
+                color: #66ccff !important;
+              }
+              .ico_cap02 {
+                color: #ff0000 !important;
+              }
+              .ccolor1 {
+                background-color: #ff0000 !important;
+              }
+              .ccolor2 {
+                background-color: #ffff00 !important;
+              }
+              .prev-hide {
+                background: none repeat scroll 0 0 transparent;
+                height: 17px;
+                width: 15%;
+              }
+            </style>
+            <script type="text/javascript">
+              var data = new Array();
+              for (i = 2005; i <= 2050; i++) {
+                data[i] = new Array();
+                for (j = 1; j <= 12; j++) {
+                  data[i][j] = new Array();
+                }
+              }
+
+              var bgtext1 = "今日";
+              var bgtext2 = "定休日";
+              var bgtext3 = "";
+              var bgcolor1 = "#66CCFF";
+              var bgcolor2 = "#FF0000";
+              var bgcolor3 = "#FFFF00";
+            </script>
+
+            <div id="subc_calendar">
+              <div class="subc_cal_cont">
+                <h2>
+                  <!-- <img alt="CALENDAR" src="http://sptest928.dw.shopserve.jp/hpgen/HPB/theme/img/Title-scolumn_calendar.gif"> -->
+                </h2>
+                <div id="cal1" class="cal_wrapper">
+                  <table border="0" cellspacing="0" cellpadding="0" class="cal">
+                    <tbody>
+                      <tr>
+                        <th colspan="7">
+                          <input
+                            type="button"
+                            onclick="cal_move(1,-1);"
+                            class="prev"
+                          />
+                          <p class="month">2025/08</p>
+                          <input
+                            type="button"
+                            onclick="cal_move(1,1);"
+                            class="next"
+                          />
+                        </th>
+                      </tr>
+                      <tr class="headline">
+                        <td>日</td>
+                        <td>月</td>
+                        <td>火</td>
+                        <td>水</td>
+                        <td>木</td>
+                        <td>金</td>
+                        <td>土</td>
+                      </tr>
+                      <tr>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td id="td_1_2025_8_1_td">
+                          <div class="Today">1</div>
+                        </td>
+                        <td id="td_1_2025_8_2_td"><div class="Sat">2</div></td>
+                      </tr>
+                      <tr>
+                        <td id="td_1_2025_8_3_td"><div class="Sun">3</div></td>
+                        <td id="td_1_2025_8_4_td"><div>4</div></td>
+                        <td id="td_1_2025_8_5_td"><div>5</div></td>
+                        <td id="td_1_2025_8_6_td"><div>6</div></td>
+                        <td id="td_1_2025_8_7_td"><div>7</div></td>
+                        <td id="td_1_2025_8_8_td"><div>8</div></td>
+                        <td id="td_1_2025_8_9_td"><div class="Sat">9</div></td>
+                      </tr>
+                      <tr>
+                        <td id="td_1_2025_8_10_td">
+                          <div class="Sun">10</div>
+                        </td>
+                        <td id="td_1_2025_8_11_td"><div>11</div></td>
+                        <td id="td_1_2025_8_12_td"><div>12</div></td>
+                        <td id="td_1_2025_8_13_td"><div>13</div></td>
+                        <td id="td_1_2025_8_14_td"><div>14</div></td>
+                        <td id="td_1_2025_8_15_td"><div>15</div></td>
+                        <td id="td_1_2025_8_16_td">
+                          <div class="Sat">16</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td id="td_1_2025_8_17_td">
+                          <div class="Sun">17</div>
+                        </td>
+                        <td id="td_1_2025_8_18_td"><div>18</div></td>
+                        <td id="td_1_2025_8_19_td"><div>19</div></td>
+                        <td id="td_1_2025_8_20_td"><div>20</div></td>
+                        <td id="td_1_2025_8_21_td"><div>21</div></td>
+                        <td id="td_1_2025_8_22_td"><div>22</div></td>
+                        <td id="td_1_2025_8_23_td">
+                          <div class="Sat">23</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td id="td_1_2025_8_24_td">
+                          <div class="Sun">24</div>
+                        </td>
+                        <td id="td_1_2025_8_25_td"><div>25</div></td>
+                        <td id="td_1_2025_8_26_td"><div>26</div></td>
+                        <td id="td_1_2025_8_27_td"><div>27</div></td>
+                        <td id="td_1_2025_8_28_td"><div>28</div></td>
+                        <td id="td_1_2025_8_29_td"><div>29</div></td>
+                        <td id="td_1_2025_8_30_td">
+                          <div class="Sat">30</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td id="td_1_2025_8_31_td">
+                          <div class="Sun">31</div>
+                        </td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="cap">
+                  <ul>
+                    <li class="cap_txt">
+                      <span class="ico_cap01">■</span><span>今日</span>
+                    </li>
+                    <li class="cap_txt">
+                      <span class="ico_cap02">■</span><span>定休日</span>
+                    </li>
+                  </ul>
+                  <p class="cap-info"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <script
+            type="text/javascript"
+            src="http://sptest928.dw.shopserve.jp/hpgen/HPB/theme/js/cal.js"
+          ></script>
+          <!-- SIDEBAR-OBJECT CALENDAR END -->
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div id="footer-inner">
+        <div class="footer_gnavi">
+          <ul>
+            <li>
+              <a
+                href="http://sptest928.dw.shopserve.jp/hpgen/HPB/shop/policy.html"
+                title="個人情報の取り扱いについて"
+                >個人情報の取り扱いについて</a
+              >
+            </li>
+            <li>
+              <a
+                href="http://sptest928.dw.shopserve.jp/hpgen/HPB/shop/business.html"
+                title="特定商取引法に関する表示"
+                >特定商取引法に関する表示</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div id="copyright">
+          <ul>
+            <li></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <div id="floating-menu" style="display: none">
+      <p id="to-cart" style="display: none">
+        <a href="#pi_cart" title="カートへ"
+          ><img src="/SHOP/img/seo_responsive_white/cart.png" alt="カートへ"
+        /></a>
+      </p>
+      <p id="page-top">
+        <a title="ページトップへ"
+          ><img
+            src="/SHOP/img/seo_responsive_white/pagetop.gif"
+            alt="ページトップへ"
+        /></a>
+      </p>
+    </div>
+
+    <script type="text/javascript">
+      var esShopKey = "sptest928.dw";
+    </script>
+    <script
+      type="text/javascript"
+      src="https://cdn02.estore.jp/beacon/estore_beacon.js"
+    ></script>
+
+    <div
+      class="glasp-extension-toaster"
+      style="
+        display: block;
+        width: 320px;
+        margin: unset;
+        padding: unset;
+        border: unset;
+        border-radius: unset;
+        outline: unset;
+        background-color: unset;
+        box-shadow: unset;
+        position: fixed;
+        top: 40px;
+        right: 24px;
+        z-index: 9999;
+      "
+    ></div>
+    <div
+      class="glasp-extension"
+      style="
+        display: block;
+        width: unset;
+        margin: unset;
+        padding: unset;
+        border: unset;
+        border-radius: unset;
+        outline: unset;
+        background-color: unset;
+        box-shadow: unset;
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        z-index: 9999;
+      "
+    ></div>
+  </body>
+</html>

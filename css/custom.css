@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap");
+body {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+.header-notice {
+  font-size: 12px;
+  background-color: #3E2D1D;
+  color: #fff;
+  padding: 4px;
+  text-align: center;
+}
+
+header #header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#gnav div.cart-nav, #gnav nav {
+  width: 100%;
+}
+
+#gnav div.cart-nav ul, #gnav nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  background-color: #fff;
+}
+
+#gnav div.cart-nav ul li, #gnav nav ul li {
+  font-size: 12px;
+  display: block;
+  background-color: #fff;
+}
+#gnav div.cart-nav ul li a, #gnav nav ul li a {
+  color: #000 !important;
+}
+
+#header-inner #hNav {
+  width: auto;
+}
+#header-inner #hNav ul#header-nav {
+  display: flex;
+}
+#header-inner #hNav ul#header-nav li {
+  padding: 0;
+}/*# sourceMappingURL=custom.css.map */
